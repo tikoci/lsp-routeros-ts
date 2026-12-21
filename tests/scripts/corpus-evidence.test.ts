@@ -317,7 +317,7 @@ test.each([
 	const files = [capture('parseil', session, text), capture('highlight', session, text)]
 	for (const mode of ['matched', 'stale', 'missing']) {
 		const db = database(mode === 'matched' ? text : ':put "z"')
-		if (mode === 'missing') db.exec('DELETE FROM source_scripts_fts; DELETE FROM source_scripts')
+		if (mode === 'missing') db.exec("INSERT INTO source_scripts_fts(source_scripts_fts) VALUES('delete-all'); DELETE FROM source_scripts")
 		importCaptureRuns(db, files, temp)
 		const rows = db
 			.query(
@@ -353,7 +353,7 @@ test('a leading BOM in a captured readout survives SQLite text storage', () => {
 
 test('default outcomes keep source-missing study observations visible', () => {
 	const db = database()
-	db.exec('DELETE FROM source_scripts_fts; DELETE FROM source_scripts')
+	db.exec("INSERT INTO source_scripts_fts(source_scripts_fts) VALUES('delete-all'); DELETE FROM source_scripts")
 	importCaptureRuns(db, [capture('parseil', 'source-missing-outcome')], temp)
 	expect(db.query('SELECT input_status,observation_count FROM v_capture_outcomes').all()).toEqual([
 		{ input_status: 'source-missing', observation_count: 1 },
