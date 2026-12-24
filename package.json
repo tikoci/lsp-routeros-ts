@@ -478,12 +478,12 @@
     "bump:minor": "npm version minor; cd server; npm version minor; cd ../client; npm version minor; cd .."
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.13",
-    "esbuild": "^0.28.0",
-    "ts-loader": "^9.5.7",
-    "typescript": "^6.0.3",
-    "webpack": "^5.106.2",
-    "webpack-cli": "^7.0.2",
+    "@biomejs/biome": "^2.6.11",
+    "esbuild": "^0.28.2",
+    "ts-loader": "^10.0.0",
+    "typescript": "^7.1.2",
+    "webpack": "^5.114.1",
+    "webpack-cli": "^7.3.3",
     "axios": "^1.22.0"
   },
   "peerDependencies": {
